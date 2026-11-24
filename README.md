@@ -92,7 +92,12 @@ The working directory is `/work`. The image runs as UID 1000, and any other UID 
 
 When ExifTool changes a file, it writes the new version next to it and keeps the old one as `<name>_original`. `-overwrite_original` skips the copy. Either way, the container user needs write access to the directory, not only to the file.
 
-Containers run in UTC unless you set `TZ`. ExifTool reads dates without a time zone, such as `DateTimeOriginal`, as local time, which matters when you set file dates from them (`-FileModifyDate<DateTimeOriginal`). A POSIX zone string works without a time zone database, for example `-e TZ=CET-1CEST,M3.5.0,M10.5.0/3`.
+Containers run in UTC unless you set `TZ`. ExifTool reads dates without a time zone, such as `DateTimeOriginal`, as local time, which matters when you set file dates from them. Pass your zone with `-e TZ`:
+
+```sh
+docker run --rm --user "$(id -u):$(id -g)" -v "$PWD:/work" -e TZ=Europe/Berlin \
+  ghcr.io/randomcontainers/exiftool '-FileModifyDate<DateTimeOriginal' -ext jpg .
+```
 
 ## Untrusted files
 

@@ -62,6 +62,10 @@ test:
     test "$(exiftool -s3 -api geolocation -GeolocationCountryCode photo.png)" = FR
     exiftool -o photo.xmp photo.png
     test "$(exiftool -s3 -XMP-exif:DateTimeOriginal photo.xmp)" = '2026:09:26 12:00:00'
+    # DateTimeOriginal has no zone, so ExifTool reads it in the zone from TZ:
+    # 12:00 in Berlin is 10:00 UTC in September.
+    TZ=Europe/Berlin exiftool -q '-FileModifyDate<DateTimeOriginal' photo.png
+    test "$(stat -c %Y photo.png)" = 1790416800
     # -gps:all= removes only the EXIF copy of the position; '-gps*=' removes both.
     exiftool -overwrite_original '-gps*=' photo.png
     test -z "$(exiftool -s3 '-gps*' photo.png)"
