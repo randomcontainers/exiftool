@@ -16,14 +16,14 @@ upstream:
   tag-pattern: '^(\d+\.\d{2})$'
   version-template: '{1}'
   versioning: loose
-  version: "13.69"
+  version: "13.70"
   artifact:
     # exiftool.org keeps only the current tarball; SourceForge keeps them all.
     url: https://downloads.sourceforge.net/project/exiftool/Image-ExifTool-{version}.tar.gz
     checksums:
       url: https://downloads.sourceforge.net/project/exiftool/checksums-{version}.txt
       algorithm: sha256
-    sha256: 6426f72d4c1e4f5893f0d00da7b4131512c31722bed07fc15f189f50b2c9af36
+    sha256: ccbdf91d0d1ce9e2178f543eade27fc68353b9ee9f69f153d97506a4705484b9
 image:
   entrypoint: [exiftool]
   cmd: [-ver, -v]
