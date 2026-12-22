@@ -159,7 +159,7 @@ The build checks the tarball against the SHA-256 recorded in `package.yml` and r
 
 ## Updates
 
-The project checks the [tags of exiftool/exiftool](https://github.com/exiftool/exiftool/tags) every 15 minutes. ExifTool tags every release, including those that [exiftool.org](https://exiftool.org/history.html) lists as development releases, and the images follow all of them. A release is picked up once its tag is 24 hours old. Its tarball is downloaded from [SourceForge](https://sourceforge.net/projects/exiftool/files/) and checked against the `checksums-<version>.txt` file published next to it, the new version and the tarball's SHA-256 are committed to `package.yml`, and the images are rebuilt. Only the newest release is built; tags of older versions stay as they were last built.
+The project checks the [tags of exiftool/exiftool](https://github.com/exiftool/exiftool/tags) several times a day. ExifTool tags every release, including those that [exiftool.org](https://exiftool.org/history.html) lists as development releases, and the images follow all of them. A release is picked up once its tag is 24 hours old. Its tarball is downloaded from [SourceForge](https://sourceforge.net/projects/exiftool/files/) and checked against the `checksums-<version>.txt` file published next to it, the new version and the tarball's SHA-256 are committed to `package.yml`, and the images are rebuilt. Only the newest release is built; tags of older versions stay as they were last built.
 
 The images of the current version are also rebuilt when the Ubuntu or Alpine base image changes, the default ones when a new ImageMagick image is published, and all of them at least every 7 days, so distro security fixes reach the current tags.
 
